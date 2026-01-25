@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek OCR</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DeepSeek OCR</h1>
+            <p class="subtitle">Belgelerinizi metne dönüştürün</p>
+            <div class="status" id="status">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span id="statusText">Bağlanıyor...</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    <p>Resim dosyanızı sürükleyin veya <span class="browse-text">seçin</span></p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <img id="imagePreview" alt="Önizleme">
+                    <button class="remove-btn" id="removeBtn">×</button>
+                </div>
+            </div>
+
+            <div class="prompt-section">
+                <label for="promptInput">İşlem Talimatı:</label>
+                <textarea id="promptInput" rows="2" placeholder="Belgeyi işlemek için talimat girin..."><image>
+<|grounding|>Convert the document to markdown.</textarea>
+            </div>
+
+            <button class="process-btn" id="processBtn" disabled>
+                <span id="btnText">OCR İşlemini Başlat</span>
+                <div class="spinner" id="spinner"></div>
+            </button>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <h2>Çıkarılan Metin</h2>
+                    <button class="copy-btn" id="copyBtn" title="Kopyala">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="result-content" id="resultContent"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
